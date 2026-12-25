@@ -3,66 +3,66 @@
     <img src="images/logo_cefet.png" alt="Logo" width="256" height="188">
   </a>
 
-  <h3 align="center">CENTRO FEDERAL DE EDUCAÇÃO TECNOLÓGICA CELSO SUCKOW DA FONSECA</h3>
+  <h3 align="center">CELSO SUCKOW DA FONSECA FEDERAL CENTER FOR TECHNOLOGICAL EDUCATION (CEFET/RJ)</h3>
 
   <p align="center">
-   SEGUNDO RELATÓRIO PARA A DISCIPLINA DE AUTOMAÇÃO DE SISTEMAS
+   SECOND REPORT FOR THE SYSTEMS AUTOMATION COURSE
     <p align="right">
-     Alunos: Caio Lima e Erick Silva  
+     Students: Caio Lima and Erick Silva  
     <p align="right">
-     Professora: Betania Gomes da Silva Filha
+     Professor: Betania Gomes da Silva Filha
   </p>
 </p>
 
 <!-- TABLE OF CONTENTS -->
 <details open="open">
-  <summary>Sumário</summary>
+  <summary>Table of Contents</summary>
   <ol>
-       <li><a href="#introdução">Introdução</a>
-       <li><a href="#proposta-de-projeto">Proposta de Projeto</a>
+       <li><a href="#introduction">Introduction</a>
+       <li><a href="#project-proposal">Project Proposal</a>
          <ul>
-          <li><a href="#clp-e-ihm-escolhidos">CLP e IHM escolhidos</a></li>
-          <li><a href="#protocolo-de-comunicação">Protocolo de comunicação</a></li>
-          <li><a href="#tutorial-ihm">Tutorial IHM</a></li>
+          <li><a href="#chosen-plc-and-hmi">Chosen PLC and HMI</a></li>
+          <li><a href="#communication-protocol">Communication Protocol</a></li>
+          <li><a href="#hmi-tutorial">HMI Tutorial</a></li>
          </ul>
       </li>
-       <li><a href="#metodologia">Metodologia</a>
+       <li><a href="#methodology">Methodology</a>
       <ul>
-        <li><a href="#softwares-utilizados">Softwares utilizados</a></li>
-        <li><a href="#código-e-lista-de-tags">Código e Lista de Tags</a></li>
-        <li><a href="#dificuldades-na-integração">Dificuldades na Integração</a></li>
+        <li><a href="#software-used">Software Used</a></li>
+        <li><a href="#code-and-tag-list">Code and Tag List</a></li>
+        <li><a href="#integration-challenges">Integration Challenges</a></li>
       </ul>
     </li>
-    <li><a href="#conclusão">Conclusão</a></li>
-    <li><a href="#contato">Contato</a></li>
-    <li><a href="#referências-bibliográficas">Referências Bibliográficas</a></li>
+    <li><a href="#conclusion">Conclusion</a></li>
+    <li><a href="#contact">Contact</a></li>
+    <li><a href="#references">References</a></li>
   </ol>
 </details>
 
 
 
 
-# Introdução
-<p align="justify">&ensp;&ensp;&ensp;&ensp;Automação de sistemas, no geral, tendem a ser soluções objetivas em conceito, porém complexas na execução. Isso porque imprevistos fora do escopo do projeto, que podem vir a afetar a funcionalidade da implementação, são normalmente difíceis de se conceituar previamente, tanto por programadores iniciantes como pelos mais experientes, o que pode acarretar problemas futuros. Dito isso, ferramentas para uma simulação mais precisa e realista dessas soluções se mostram de extrema relevância para o aprendizado de tecnologias utilizadas na indústria, um ambiente onde erros podem gerar prejuízos financeiros altos. A proposta aqui descrita consiste de um algoritmo, escrito em LADDER, de automação para o processo, um sistema supervisório, com a visão da planta indutrial e seus procesos e, por fim, a integração de ambos com o softaware Factory I/O, que permitiu a validação prática de todos esses componentes.
+# Introduction
+<p align="justify">&ensp;&ensp;&ensp;&ensp;Systems automation solutions tend, in general, to be straightforward in concept but complex in execution. This is because unforeseen events outside the project's scope, which may end up affecting how the implementation works, are usually hard to anticipate, for beginner and experienced programmers alike, and this can cause problems later on. For that reason, tools that allow a more accurate and realistic simulation of these solutions are extremely relevant for learning the technologies used in industry, an environment where mistakes can cause large financial losses. The proposal described here consists of a process automation algorithm written in LADDER, a supervisory system showing the industrial plant and its processes and, finally, the integration of both with the Factory I/O software, which allowed all of these components to be validated in practice.
 </p>
-<p align="justify">&ensp;&ensp;&ensp;&ensp;Neste trabalho foi usado o Master Tool IEC XE, versão 3.30, um software com funcionalidades para construir um programa em linguagens de CLP, nesse caso o LADDER, e simulá-lo em algumas situações simples. No entanto, a opção pela distribuição XE se deu pelo fato de que a mesma consegue se comunicar, via protocolo OPC, com o software Factory I/O, uma  ferramenta de simulação 3D de ambientes industriais, introduzida pela disciplina. Adicionalmente, a modalidade XE mostrou possuir ferramentas mais robustas para a construção do Sistema Supervisório.
+<p align="justify">&ensp;&ensp;&ensp;&ensp;This work used Master Tool IEC XE, version 3.30, a software package for building a program in PLC languages, LADDER in this case, and simulating it in a few simple situations. The XE edition was chosen because it can communicate, over the OPC protocol, with Factory I/O, a 3D simulation tool for industrial environments introduced in the course. In addition, the XE edition proved to have more robust tools for building the supervisory system.
 </p>
-<p align="justify">&ensp;&ensp;&ensp;&ensp;O ambiente proposto para a situação-problema deste trabalho foi o seguinte:
+<p align="justify">&ensp;&ensp;&ensp;&ensp;The environment proposed for this project's problem scenario was the following:
 </p>
 
-[![Cena do FactoryIO proposta para o trabalho][cena-screenshot]](https://www.youtube.com/watch?v=tYJcJnaB8Tg&feature=youtu.be)
+[![Factory I/O scene proposed for the project][cena-screenshot]](https://www.youtube.com/watch?v=tYJcJnaB8Tg&feature=youtu.be)
 
-<p align="justify">&ensp;&ensp;&ensp;&ensp;Considerando todos os fatores presentes no ambiente, o projeto foi desenvolvido com o objetivo de fornecer uma solução completa para a situação apresentada, sendo ela baseada em uma das cenas padrão do software Factory I/O. No cenário há uma linha de produção com dois equipamentos CNC, que produzem peças complementares, tampas e bases. O controle de transporte das peças deve ser feito seguindo os seguintes critérios: as esteiras só devem ser acionadas se tiverem peças passando por elas; as esteiras de entrada não devem transportar novas peças enquanto houver peças esperando para serem capturadas pelos braços mecânicos e não há preocupação com conflito no transporte pois os tempos de usinagem são diferentes.
+<p align="justify">&ensp;&ensp;&ensp;&ensp;Taking into account every factor present in the environment, the project was developed to provide a complete solution to the scenario presented, which is based on one of Factory I/O's default scenes. The scene has a production line with two CNC machines that produce complementary parts: lids and bases. Part transport must be controlled according to the following criteria: the conveyors should only run when parts are passing over them; the input conveyors must not carry new parts while there are parts waiting to be picked up by the robotic arms; and there is no need to worry about transport conflicts, because the machining times are different.
  </p>
  
-# Proposta de projeto
-&ensp;&ensp;&ensp;&ensp;Com o objetivo de contextualizar o projeto, foi recebida uma lista de entradas e atuadores, que foram levadas em consideração na construção da solução. Alguns tiveram seus nomes trocados na construção do programa, na maioria dos casos optando por uniformizar as mesmas. O programa está disponível, na íntegra, na pasta [Código](https://github.com/Erickrk/auto-industrial/tree/main/Código) deste repositório e em PDF neste [link](code.pdf). Uma exceção ocorreu com o arquivo "Archive.prj", pesado demais para o Github ele está disponível [aqui](https://drive.google.com/drive/folders/1T5UyivfZ1hsSZ5lfcdE6__ubLG7W6EIX?usp=sharing). A correspondência entre as variáveis passadas, as da cena no Factory IO e as usadas no código estão na imagem abaixo:
+# Project proposal
+&ensp;&ensp;&ensp;&ensp;To frame the project, we were given a list of inputs and actuators, which were taken into account when building the solution. Some of them were renamed in the program, in most cases to make the names consistent. The full program is available in the [Código](https://github.com/Erickrk/auto-industrial/tree/main/Código) (code) folder of this repository and as a PDF at this [link](code.pdf). The one exception is the "Archive.prj" file, which is too large for GitHub and is available [here](https://drive.google.com/drive/folders/1T5UyivfZ1hsSZ5lfcdE6__ubLG7W6EIX?usp=sharing). The image below maps the variables we were given to the ones in the Factory I/O scene and the ones used in the code:
 
 <p align="center">
     <img src="images/tags_factory.png"
   </a>
 </p>
-<p align="justify">&ensp;&ensp;&ensp;&ensp;Os quatro fluxogramas abaixo descrevem o mesmo código, entretanto, optamos por separá-los com o objetivo de simplificar o entendimento dos processos. A divisão foi feita de forma que cada fluxograma inicia-se com uma das quatro entradas interativas solicitadas para o projeto, ou seja, os quatro botões que controlam o sistema como um todo, são eles: "start", "stop", "emergency" e "reset".
+<p align="justify">&ensp;&ensp;&ensp;&ensp;The four flowcharts below describe the same code, but we chose to split them up to make the processes easier to follow. Each flowchart starts from one of the four interactive inputs required for the project, that is, the four buttons that control the system as a whole: "start", "stop", "emergency" and "reset".
     
 </p>
 
@@ -79,96 +79,96 @@
     <img src="images/projeto%20final%20automação%20(3).png"
   </a>
 
-<p align="justify">&ensp;&ensp;&ensp;&ensp;Ao realizar a integração, implementar o código e projetar o supervisório, obtivemos o seguinte resultado:
+<p align="justify">&ensp;&ensp;&ensp;&ensp;After carrying out the integration, implementing the code and designing the supervisory screen, we obtained the following result:
 <p align="center">
     <img src="images/sol_1.png"
   </a>
     
-## Tutorial IHM
+## HMI Tutorial
 
  <p align="center">
    <img src="images/ihm.png" width="650"
   </a>
 
-<p align="justify">&nbsp;&nbsp;&nbsp;&nbsp;Para explicitar as funcionalidade do sistema supervisório criado o dividimos em 5 partes:</p>
+<p align="justify">&nbsp;&nbsp;&nbsp;&nbsp;To explain the features of the supervisory system we built, we divided it into 5 parts:</p>
 
 <p align="justify">
    
-   1. Nessa seção estão localizados os botões de operação do sistema, sendo eles "start", "stop", "reset" e "emergency". Para acioná-los basta um clique simples. 
+   1. This section holds the system's operating buttons: "start", "stop", "reset" and "emergency". A single click activates each one. 
    
-   2. Aqui está a visualização das contagens dos CNCs, sendo "base" a contagem referente ao cnc 1 e "tampa" referente ao cnc 2.
+   2. This area shows the CNC part counts, where "base" is the count for CNC 1 and "tampa" (lid) is the count for CNC 2.
     
-   3. Nesta parte estão as luzes do estado de operação do sistema, bem como o alarme da contagem.
+   3. This part holds the lights that show the system's operating state, as well as the count alarm.
    
-   4. A planta do sistema esta representada nessa seção, nela podemos visualizar o estado de todas as esteiras e dos CNCs, quando inativas elas apresentam a cor cinza e quando ativas a cor verde.
+   4. This section shows the system's plant layout. Here we can see the state of every conveyor and of the CNCs: they are gray when inactive and green when active.
    
-   5. Os simbolos de caixa foram utilizadas para operação simulando a passagem dos objetos pelos sensores, cada clique representa uma mudança de estado. Portanto, o primeiro clique simula o objeto chegando ao sensor e o segundo o objeto saindo.
+   5. The box symbols are used to simulate objects passing the sensors, and each click represents a change of state. So the first click simulates an object arriving at the sensor and the second simulates it leaving.
   </p> 
  
-## CLP e IHM escolhidos
-&nbsp;&nbsp;&nbsp;&nbsp;O CLP escolhido foi o XP340 da Altus. Ele foi preferido para o projeto por ser o mesmo controlador utilizado em [[1]](https://www.altus.com.br/base-conhecimento/categoria/19/detalhe/538/-5Bvideo-5D-nexto---integracao-com-software-factoryio-via-opc-da), o vídeo de integração do Factory IO com o Master Tool. Esse dispositivo é um lançamento relativamente recente da Altus, tendo sido anunciado como um CLP Nexto Xpress com suporte a WebServer. Dentre as suas especificidades se destaca também a possibilidade de fazer telas de supervisão e monitoramento sem um sistema SCADA.
+## Chosen PLC and HMI
+&nbsp;&nbsp;&nbsp;&nbsp;The PLC chosen was Altus's XP340. We picked it for the project because it is the same controller used in [[1]](https://www.altus.com.br/base-conhecimento/categoria/19/detalhe/538/-5Bvideo-5D-nexto---integracao-com-software-factoryio-via-opc-da), the video showing how to integrate Factory I/O with Master Tool. This device is a fairly recent Altus release, announced as a Nexto Xpress PLC with WebServer support. Among its features, it also stands out for allowing supervision and monitoring screens to be built without a SCADA system.
 </p>
 
 <p align="center">
     <img src="images/xp340.jpg"
    </a>
     
-&nbsp;&nbsp;&nbsp;&nbsp;Para mencionar as características levantadas nos relatórios anteriores, de acordo com [[2]](https://www.altus.com.br/post/294/conheca-o-xp340-2c-clp-nexto-xpress-com-suporte-a-webserver), o CLP “possui 16 entradas digitais, 16 saídas digitais à Transistor, 5 entradas analógicas V/I, 2 entradas analógicas RTD (3 fios) e 4 saídas analógicas. Projetada para atender aos requisitos de ambientes altamente conectados, a solução conta com interfaces de comunicação Serial RS 485, CAN e USB, bem como suporte a uma ampla variedade de protocolos de comunicação, como MODBUS TCP Cliente/Servidor, OPC DA e OPC UA.” e também são levantadas funcionalidade de interação com a nuvem, evidenciando esse CLP como uma poderosa ferramenta para IoT.
+&nbsp;&nbsp;&nbsp;&nbsp;To recap the characteristics covered in the previous reports, according to [[2]](https://www.altus.com.br/post/294/conheca-o-xp340-2c-clp-nexto-xpress-com-suporte-a-webserver) the PLC "has 16 digital inputs, 16 transistor digital outputs, 5 V/I analog inputs, 2 RTD (3-wire) analog inputs and 4 analog outputs. Designed to meet the requirements of highly connected environments, the solution features RS-485 serial, CAN and USB communication interfaces, as well as support for a wide range of communication protocols, such as MODBUS TCP Client/Server, OPC DA and OPC UA." The source also describes features for interacting with the cloud, which makes this PLC a powerful tool for IoT.
 </p>
 
-<p align="justify">&nbsp;&nbsp;&nbsp;&nbsp;A IHM (Interface Homem Máquina) é uma importante ferramenta utilizada nas indústrias, que funciona como um intermediário na interação entre o operador e o maquinário, normalmente trabalhando em conjunto com um CLP, tendo diversas possibilidades de aplicação. Uma aplicação corriqueira é utilizar a IHM para coletar dados advindos do CLP e apresentá-los de maneira visual, otimizando, dessa maneira, a leitura de informações importantes dos processos analisados. 
+<p align="justify">&nbsp;&nbsp;&nbsp;&nbsp;The HMI (Human-Machine Interface) is an important tool in industry. It acts as an intermediary between the operator and the machinery, usually works together with a PLC, and has many possible applications. A common one is using the HMI to collect data coming from the PLC and present it visually, which makes it easier to read important information about the processes being monitored. 
 </p>
     
  <p align="center">
     <img src="images/ihmx2.png"
   </a>
 
-<p align="justify">&nbsp;&nbsp;&nbsp;&nbsp;Na escolha de um IHM apropriado ao projeto primeiramente consideramos o modelo de CLP determinado anteriormente, pois é necessario que eles tenham compatibilidade. Além disso, o supervisório projetado é de simples e prático uso, possuindo dimensões razoavelmente pequenas, o que nos guiou a escolher um tamanho de tela médio. Por esses fatores o aparelho escolhido foi o X2 base 7, esse modelo é da serie X2 da Altus, linha que possui arquitetura de OPC/UA. Ademais, sua operação e visualização são facilitadas pela tela touchscreen de 7 polegadas. Também possui interface de comunicação Ethernet e interfaces de comunicação serial RS-232, RS422/485 e USB.
+<p align="justify">&nbsp;&nbsp;&nbsp;&nbsp;When choosing a suitable HMI for the project, we first considered the PLC model selected earlier, since the two must be compatible. In addition, the supervisory screen we designed is simple and practical to use and fairly small, which led us to choose a medium screen size. For these reasons the device chosen was the X2 base 7, a model from Altus's X2 series, a product line built on an OPC UA architecture. Its 7-inch touchscreen also makes it easier to operate and read. It also has an Ethernet interface and RS-232, RS-422/485 and USB serial communication interfaces.
     </p>
     
  <p align="center">
    <img src="images/ihm_cod.png"
   </a>
 
-## Protocolo de comunicação
-&nbsp;&nbsp;&nbsp;&nbsp;Para a comunicação entre a IHM e o CLP foi escolhido o protocolo MODBUS/TCP. Esse protocolo já é muito bem consolidado no mercado e apresenta o modelo cliente-servidor [[3]](https://www.youtube.com/watch?v=7EhaynO6B8I&feature=youtu.be). Adicionalmente, o protocolo tem como característica a configuração simples e a fácil conversão para outros padrões. 
+## Communication Protocol
+&nbsp;&nbsp;&nbsp;&nbsp;MODBUS/TCP was chosen for communication between the HMI and the PLC. This protocol is very well established in the market and follows the client-server model [[3]](https://www.youtube.com/watch?v=7EhaynO6B8I&feature=youtu.be). It is also simple to configure and easy to convert to other standards. 
     
-&ensp;&ensp;&ensp;&ensp;O MODBUS/TCP foi originalmente desenvolvido para os padrões RS232/485, porém na nossa solução pretendemos utilizar a Ethernet, pela mesma ser suportada por ambos os dispositivos, conforme os seus respectivos manual e catálogo, disponíveis em [[4]](https://www.google.com/url?sa=t&rct=j&q=&esrc=s&source=web&cd=&ved=2ahUKEwj7q66l7tHwAhVErJUCHVO9BxIQFjABegQIAxAD&url=https%3A%2F%2Fwww.altus.com.br%2Fsuporte%2Fdownload%2Fbaixararquivo%2FAwMLVQ%3D%3D%2F2&usg=AOvVaw1clxJuwROPzcRbBm9jxN2P) e [[5]](https://www.altus.com.br/suporte/download/baixararquivo/AwIEXw==/2).
+&ensp;&ensp;&ensp;&ensp;MODBUS was originally developed for the RS-232/485 standards, but in our solution we intend to use Ethernet, since both devices support it, according to their respective manual and catalog, available at [[4]](https://www.google.com/url?sa=t&rct=j&q=&esrc=s&source=web&cd=&ved=2ahUKEwj7q66l7tHwAhVErJUCHVO9BxIQFjABegQIAxAD&url=https%3A%2F%2Fwww.altus.com.br%2Fsuporte%2Fdownload%2Fbaixararquivo%2FAwMLVQ%3D%3D%2F2&usg=AOvVaw1clxJuwROPzcRbBm9jxN2P) and [[5]](https://www.altus.com.br/suporte/download/baixararquivo/AwIEXw==/2).
     
     
-# Metodologia
+# Methodology
 
-&nbsp;&nbsp;&nbsp;&nbsp;Para a construção do código, foram usados como referência [[6]](https://www.youtube.com/watch?v=tYJcJnaB8Tg&feature=youtu.be), que é o vídeo da cena no Factory IO funcionando e [[7]](https://www.google.com/url?sa=t&rct=j&q=&esrc=s&source=web&cd=&cad=rja&uact=8&ved=2ahUKEwi63YXyqvvvAhUdGbkGHWnsD88QFjABegQIBRAD&url=https%3A%2F%2Fwww.altus.com.br%2Fsuporte%2Fdownload%2Fbaixararquivo%2FAwEBXQ%3D%3D%2F2&usg=AOvVaw0EL58cT6buirM9HBKLUfaF), o Manual de utilização do Master Tool IEC XE MT8500, que contém informações de muita relevância, como o funcionamento de contadores e interrupções por borda. Na construção do supervisório, foi usada como base a aula dada sobre o assunto.
+&nbsp;&nbsp;&nbsp;&nbsp;To build the code, we used two main references: [[6]](https://www.youtube.com/watch?v=tYJcJnaB8Tg&feature=youtu.be), a video of the Factory I/O scene running, and [[7]](https://www.google.com/url?sa=t&rct=j&q=&esrc=s&source=web&cd=&cad=rja&uact=8&ved=2ahUKEwi63YXyqvvvAhUdGbkGHWnsD88QFjABegQIBRAD&url=https%3A%2F%2Fwww.altus.com.br%2Fsuporte%2Fdownload%2Fbaixararquivo%2FAwEBXQ%3D%3D%2F2&usg=AOvVaw0EL58cT6buirM9HBKLUfaF), the Master Tool IEC XE MT8500 user manual, which contains very relevant information, such as how counters and edge-triggered interrupts work. The supervisory system was based on the lecture given on the subject.
 </p>
 
-## Softwares utilizados
+## Software Used
 
 * [Whimsical](https://whimsical.com)
-<p align="justify">&nbsp;&nbsp;&nbsp;&nbsp;Esse site reune uma variedade de ferramentas colaborativas, nesse projeto o utilizamos para a criação dos fluxogramas já apresentados. </p>
+<p align="justify">&nbsp;&nbsp;&nbsp;&nbsp;This website brings together a range of collaborative tools. In this project we used it to create the flowcharts shown above. </p>
 
 * [MasterTool IEC XE](https://www.altus.com.br/produto/9/clp-nexto#mastertool)
-<p align="justify">&nbsp;&nbsp;&nbsp;&nbsp;Esse software foi o principal na construção desse trabalho, ele é um ambiente de programação completo desenvolvido pela empresa Altus e disponilizado gratuitamente em suas plataformas. Nele criamos todo o código referente ao problema, a linguagem utilizada foi a visual LADDER. Nele também produzimos o sistema supervisório do projeto. </p>
+<p align="justify">&nbsp;&nbsp;&nbsp;&nbsp;This was the main software used in this project. It is a complete programming environment developed by Altus and made available for free on its platforms. We used it to write all of the code for the problem, in the visual LADDER language, and to build the project's supervisory system. </p>
 
 * [Factory I/O](https://factoryio.com/)
-<p align="justify">&nbsp;&nbsp;&nbsp;&nbsp;Factory I/O é um software de simulação 3D para o estudo de tecnologias de automação, mais comumente o CLP. A situação problema foi gerada a partir de um dos seus cenários nativos, cujo criação é inspiradas nas aplicações industriais mais comuns. Além disso, é possivel integrar o MasterTool IEC XE com ele, para que seja realizada uma simulação mais verossímil do código e do supervisório empregados. </p>
+<p align="justify">&nbsp;&nbsp;&nbsp;&nbsp;Factory I/O is a 3D simulation software for studying automation technologies, most commonly PLCs. The problem scenario was generated from one of its built-in scenes, which are inspired by the most common industrial applications. It can also be integrated with MasterTool IEC XE, which allows a more realistic simulation of the code and supervisory system. </p>
 
-## Código e Lista de Tags
-<p align="justify">&nbsp;&nbsp;&nbsp;&nbsp;Foram utilizados Timers do tipo Pulse para permitir que as esteiras 2 e 3 do sistema prolongassem seu funcionamento para além do pulso da borda, que ocorria com a passagem do sensor. Adicionalmente, foram utilizadas bordas de subida e descida para capturar a chegada e saída das peças pelos sensores e contadores crescentes para atender a exigência de tocar um alarme caso uma das duas linhas atingisse a produção de vinte peças.
+## Code and Tag List
+<p align="justify">&nbsp;&nbsp;&nbsp;&nbsp;Pulse timers were used so that conveyors 2 and 3 keep running beyond the edge pulse triggered when a part passes the sensor. Rising and falling edges were also used to capture parts arriving at and leaving the sensors, and up counters were used to meet the requirement of sounding an alarm when either line reaches a production of twenty parts.
 
-&ensp;&ensp;&ensp;&ensp;Conforme apontado anteriormente, o código e a lista de tags estão disponíveis na pasta [Código](https://github.com/Erickrk/auto_industrial_2021/tree/master/Código) deste repositório e em PDF neste [link](code.pdf); assim como o arquivo "Archive.prj", disbonibilizado fora do Github, [aqui](https://drive.google.com/drive/folders/1T5UyivfZ1hsSZ5lfcdE6__ubLG7W6EIX?usp=sharing).
+&ensp;&ensp;&ensp;&ensp;As mentioned above, the code and the tag list are available in the [Código](https://github.com/Erickrk/auto-industrial/tree/main/Código) (code) folder of this repository and as a PDF at this [link](code.pdf), and the "Archive.prj" file is available outside GitHub, [here](https://drive.google.com/drive/folders/1T5UyivfZ1hsSZ5lfcdE6__ubLG7W6EIX?usp=sharing).
 
-## Dificuldades na Integração
+## Integration Challenges
 </p>
-<p align="justify">&nbsp;&nbsp;&nbsp;&nbsp;Foi realizada com sucesso a integração entre o Factory IO e o Master Tool. Nesse contexto, ocorreram algumas divergências entre os códigos anteriormente apresentados na disciplina e, por consequência, comentários feitos em aula pelo aluno. Uma dessas divergências é com relação aos sensores, que precisaram ser considerados normalmente abertos, apesar de serem de feixe de luz, já que apresentavam um comportamento incoerente quando considerados normalmente fechados.
+<p align="justify">&nbsp;&nbsp;&nbsp;&nbsp;The integration between Factory I/O and Master Tool was completed successfully. Along the way, we found some differences from the code presented earlier in the course and, as a result, from comments made in class. One of them concerns the sensors, which had to be treated as normally open even though they are light-beam sensors, because they behaved inconsistently when treated as normally closed.
 
-<p align="justify">&nbsp;&nbsp;&nbsp;&nbsp;Além disso, observamos uma divergência em relação à situação inicialmente apresentada, o tempo de usinagem da CNC1 e CNC2 estavam iguais, portanto foi necessário adicionar temporizadores, com o objetivo de evitar conflitos e acúmulos das peças na esteira de saída. Alguns ajustes mais finos também poderiam ser feitos caso o controle da CNC também fosse programado, porém essa questão não foi solicitada para este projeto. Como algumas variáveis das CNC não estavam sendo controladas por nosso programa as vezes simulação no Factory apresentava comportamentos excêntricos.
+<p align="justify">&nbsp;&nbsp;&nbsp;&nbsp;We also noticed a difference from the scenario as first presented: the machining times of CNC 1 and CNC 2 were the same, so we had to add timers to avoid conflicts and parts piling up on the output conveyor. Some finer adjustments could also be made if the CNC control were programmed too, but that was not required for this project. Because some of the CNC variables were not controlled by our program, the Factory I/O simulation sometimes behaved erratically.
 
-# Conclusão
+# Conclusion
 
-<p align="justify">&nbsp;&nbsp;&nbsp;&nbsp;Ambos os softwares utilizados nesse trabalho se mostraram ferramentas de aprendizado incríveis, possibilitando a conquista de muito conhecimento prático sem a necessidade de um laboratório físico. O projeto do código, e escolha de CLP e IHM são tarefas bem recorrentes no dia a dia de um projetista de Automação e, com o desafio proposto, fomos capazes de ter uma noção bem ampla sobre o assunto. A integração com um sistema real também foi fonte de muitas ideias interessantes, mostrando como é a interação real entre os sinais que manipulamos no código, nem sempre simples de enxergar pelas ferramentas de simulação mais simples.
+<p align="justify">&nbsp;&nbsp;&nbsp;&nbsp;Both software packages used in this project proved to be excellent learning tools, allowing us to gain a lot of hands-on knowledge without a physical lab. Designing the code and choosing the PLC and HMI are very common tasks in an automation engineer's daily work, and the proposed challenge gave us a broad understanding of the subject. Integrating with a realistic system was also a source of many interesting ideas, showing how the signals we handle in code really interact, which is not always easy to see with simpler simulation tools.
     
 <!-- CONTACT -->
-# Contato
+# Contact
 
 Caio Lima - [LinkedIn](https://www.linkedin.com/in/caiolimapeixoto/) - [Email](caiopeixoto16@gmail.com)
 
@@ -176,15 +176,15 @@ Caio Lima - [LinkedIn](https://www.linkedin.com/in/caiolimapeixoto/) - [Email](c
 Erick Silva - [LinkedIn](https://www.linkedin.com/in/silva-erick/) - [Email](ericksilvarod@gmail.com)
 
 
-# Referências Bibliográficas
+# References
 
-* [Vídeo da Integração entre Factory IO e Master Tool](https://www.altus.com.br/base-conhecimento/categoria/19/detalhe/538/-5Bvideo-5D-nexto---integracao-com-software-factoryio-via-opc-da)
-* [Apresentação XP340](https://www.altus.com.br/post/294/conheca-o-xp340-2c-clp-nexto-xpress-com-suporte-a-webserver)
-* [Vídeo sobre Ethernet industrial e alguns protocolos relevantes](https://www.youtube.com/watch?v=7EhaynO6B8I&feature=youtu.be)
-* [Cena proposta no trabalho em funcionamento](https://www.youtube.com/watch?v=tYJcJnaB8Tg&feature=youtu.be)
-* [Manual Nexto Xpress](https://www.google.com/url?sa=t&rct=j&q=&esrc=s&source=web&cd=&ved=2ahUKEwj7q66l7tHwAhVErJUCHVO9BxIQFjABegQIAxAD&url=https%3A%2F%2Fwww.altus.com.br%2Fsuporte%2Fdownload%2Fbaixararquivo%2FAwMLVQ%3D%3D%2F2&usg=AOvVaw1clxJuwROPzcRbBm9jxN2P)
-* [Catálogo de ihms](https://www.altus.com.br/suporte/download/baixararquivo/AwIEXw==/2)
-* [Manual de utilização do Master Tool](https://www.google.com/url?sa=t&rct=j&q=&esrc=s&source=web&cd=&cad=rja&uact=8&ved=2ahUKEwi63YXyqvvvAhUdGbkGHWnsD88QFjABegQIBRAD&url=https%3A%2F%2Fwww.altus.com.br%2Fsuporte%2Fdownload%2Fbaixararquivo%2FAwEBXQ%3D%3D%2F2&usg=AOvVaw0EL58cT6buirM9HBKLUfaF)
+* [Video on integrating Factory I/O with Master Tool](https://www.altus.com.br/base-conhecimento/categoria/19/detalhe/538/-5Bvideo-5D-nexto---integracao-com-software-factoryio-via-opc-da)
+* [XP340 product announcement](https://www.altus.com.br/post/294/conheca-o-xp340-2c-clp-nexto-xpress-com-suporte-a-webserver)
+* [Video on industrial Ethernet and some relevant protocols](https://www.youtube.com/watch?v=7EhaynO6B8I&feature=youtu.be)
+* [The project's scene running](https://www.youtube.com/watch?v=tYJcJnaB8Tg&feature=youtu.be)
+* [Nexto Xpress manual](https://www.google.com/url?sa=t&rct=j&q=&esrc=s&source=web&cd=&ved=2ahUKEwj7q66l7tHwAhVErJUCHVO9BxIQFjABegQIAxAD&url=https%3A%2F%2Fwww.altus.com.br%2Fsuporte%2Fdownload%2Fbaixararquivo%2FAwMLVQ%3D%3D%2F2&usg=AOvVaw1clxJuwROPzcRbBm9jxN2P)
+* [HMI catalog](https://www.altus.com.br/suporte/download/baixararquivo/AwIEXw==/2)
+* [Master Tool user manual](https://www.google.com/url?sa=t&rct=j&q=&esrc=s&source=web&cd=&cad=rja&uact=8&ved=2ahUKEwi63YXyqvvvAhUdGbkGHWnsD88QFjABegQIBRAD&url=https%3A%2F%2Fwww.altus.com.br%2Fsuporte%2Fdownload%2Fbaixararquivo%2FAwEBXQ%3D%3D%2F2&usg=AOvVaw0EL58cT6buirM9HBKLUfaF)
 
 
 
@@ -193,4 +193,3 @@ Erick Silva - [LinkedIn](https://www.linkedin.com/in/silva-erick/) - [Email](eri
 <!-- https://www.markdownguide.org/basic-syntax/#reference-style-links -->
 [cena-screenshot]: images/sol_3.png
 [fluxo0]: images/projeto%20final%20automação.png
-
